@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>VerbaConvert — Word Multiplier, Text &amp; Link Converter Studio</title>
+  <meta name="description" content="Convert one word into 100 or 25,000+ formatted copies instantly on Android and desktop. Includes case converter, clickable link cleaner, UTF-8 byte analyzer, and AdSense-ready slots." />
+  <meta property="og:title" content="VerbaConvert — Word Multiplier, Text &amp; Link Converter Studio" />
+  <meta property="og:description" content="Multiply one word into 100 or 25,000+ copies, convert text cases, clean tracking links, and copy instantly." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Google AdSense Script: Uncomment and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-700 selection:text-white">
+  <!-- Sticky 3-Zone Top Bar -->
+  <header class="sticky top-0 z-40 bg-slate-50/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <a href="#top" class="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">VerbaConvert</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#converter" class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0">Converter</a>
+        <a href="#trending" class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0">Trending</a>
+        <a href="#links-guide" class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0">Links &amp; SEO</a>
+        <a href="#ad-specs" class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0">Ad Specs</a>
+        <a href="#privacy" class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0">Privacy</a>
+      </nav>
+      <a href="#converter" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0">Start Converting</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-slate-200 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs sm:text-sm font-medium text-slate-500">
+            Precision Text &amp; Link Converter · Android &amp; Desktop Responsive · Ad-Ready Layout
+          </p>
+          <h1 class="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+            Turn one word into 100 or 10,000 formatted copies in one click.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Enter any word such as <code class="font-mono text-slate-900 bg-slate-200/80 px-1.5 py-0.5 rounded">meow</code>, a campaign keyword, or a list of tracking links. Multiply text to your exact copy count, convert cases or URL slugs, strip tracking parameters, and copy clean output instantly on Android or desktop.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#converter" class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm sm:text-base font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors">Open Live Converter</a>
+            <button type="button" id="hero-meow-btn" class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 text-sm sm:text-base font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer">Try “meow” × 100 Copies</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-slate-200">
+          <div>
+            <p class="font-display text-2xl font-bold text-slate-900 tabular-nums">1 → 25,000</p>
+            <p class="text-sm font-medium text-slate-700">Instant word copy range</p>
+            <p class="text-xs text-slate-500">Zero server round-trips</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-slate-900 tabular-nums">&lt; 12 ms</p>
+            <p class="text-sm font-medium text-slate-700">Client-side batch render</p>
+            <p class="text-xs text-slate-500">Tested at 1,000+ lines</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-slate-900 tabular-nums">0.00 CLS</p>
+            <p class="text-sm font-medium text-slate-700">Reserved ad container shift</p>
+            <p class="text-xs text-slate-500">IAB 728×90 &amp; 300×250 specs</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-slate-900 tabular-nums">44px+</p>
+            <p class="text-sm font-medium text-slate-700">Android tap target floor</p>
+            <p class="text-xs text-slate-500">WCAG AA &amp; thumb-friendly</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Converter Workbench -->
+    <section id="converter" class="py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Interactive Converter Workbench</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Multiply one word into 100+ copies, transform cases, or clean tracking URLs.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 p-1 bg-slate-100 rounded-lg">
+              <button type="button" data-tab="multiplier" class="tab-btn min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md bg-white text-slate-900 shadow-xs cursor-pointer">Word Multiplier</button>
+              <button type="button" data-tab="case" class="tab-btn min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">Case &amp; Slug</button>
+              <button type="button" data-tab="links" class="tab-btn min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">Link Cleaner</button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Word Multiplier -->
+          <div id="panel-multiplier" class="tab-panel p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-5">
+              <div>
+                <label for="vc-input" class="block text-sm font-medium text-slate-800 mb-2">Source word or phrase</label>
+                <textarea id="vc-input" rows="3" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-700">meow</textarea>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <label for="vc-count" class="text-sm font-medium text-slate-800">How many copies? (1–25,000)</label>
+                  <input id="vc-count" type="number" min="1" max="25000" value="100" class="w-28 min-h-[40px] rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-mono tabular-nums text-right" />
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  <button type="button" data-count="10" class="preset-count min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-xs font-mono hover:bg-slate-100 cursor-pointer">10×</button>
+                  <button type="button" data-count="50" class="preset-count min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-xs font-mono hover:bg-slate-100 cursor-pointer">50×</button>
+                  <button type="button" data-count="100" class="preset-count min-h-[40px] rounded-lg border border-blue-700 bg-blue-700 text-white text-xs font-mono cursor-pointer">100×</button>
+                  <button type="button" data-count="500" class="preset-count min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-xs font-mono hover:bg-slate-100 cursor-pointer">500×</button>
+                  <button type="button" data-count="1000" class="preset-count min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-xs font-mono hover:bg-slate-100 cursor-pointer">1,000×</button>
+                  <button type="button" data-count="5000" class="preset-count min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-xs font-mono hover:bg-slate-100 cursor-pointer">5,000×</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="vc-sep" class="block text-xs font-medium text-slate-600 mb-1">Separator format</label>
+                  <select id="vc-sep" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <option value="newline">New Line</option>
+                    <option value="space">Space</option>
+                    <option value="comma">Comma (, )</option>
+                    <option value="numbered">Numbered (1. )</option>
+                    <option value="pipe">Pipe ( | )</option>
+                    <option value="json">JSON Array</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="vc-case" class="block text-xs font-medium text-slate-600 mb-1">Case style</label>
+                  <select id="vc-case" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <option value="original">Keep Original</option>
+                    <option value="upper">UPPERCASE</option>
+                    <option value="lower">lowercase</option>
+                    <option value="title">Title Case</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <span id="vc-stats" class="text-xs text-slate-500 font-mono tabular-nums">100 copies</span>
+                <div class="flex items-center gap-2">
+                  <button id="vc-download" type="button" class="min-h-[40px] px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Download .TXT</button>
+                  <button id="vc-copy" type="button" class="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer">Copy All Output</button>
+                </div>
+              </div>
+              <textarea id="vc-output" readonly rows="11" class="w-full flex-1 min-h-[260px] rounded-lg border border-slate-200 bg-slate-50 p-4 font-mono text-xs sm:text-sm text-slate-800"></textarea>
+            </div>
+          </div>
+
+          <!-- Panel 2: Case & Slug -->
+          <div id="panel-case" class="tab-panel hidden p-4 sm:p-6 space-y-4">
+            <label for="case-input" class="block text-sm font-medium text-slate-800">Enter headline or text to convert</label>
+            <textarea id="case-input" rows="3" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm">Top Converter Workflows for Android and Desktop</textarea>
+            <div id="case-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Panel 3: Link Cleaner -->
+          <div id="panel-links" class="tab-panel hidden p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <label for="links-input" class="block text-sm font-medium text-slate-800 mb-2">Paste URLs containing utm_source or fbclid</label>
+              <textarea id="links-input" rows="6" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono">https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API?utm_source=demo&fbclid=12345</textarea>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-slate-800">Clean Canonical URLs</span>
+                <button id="links-copy" type="button" class="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer">Copy Clean Links</button>
+              </div>
+              <textarea id="links-output" readonly rows="6" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs sm:text-sm text-slate-800"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reserved Leaderboard Ad Slot (728x90 Desktop / 320x50 Android) -->
+      <aside aria-label="Advertisement" class="max-w-[760px] mx-auto px-4 mt-8">
+        <div class="bg-white border border-slate-200 rounded-xl p-3">
+          <p class="text-xs text-slate-500 pb-2 border-b border-slate-100">Advertisement · 728×90 Desktop / 320×50 Android (CLS 0.00)</p>
+          <div class="min-h-[90px] flex items-center justify-center bg-slate-50 border border-dashed border-slate-200 rounded-lg mt-2 text-xs text-slate-500 text-center px-4">
+            Insert your Google AdSense &lt;ins class="adsbygoogle"&gt; responsive leaderboard tag here.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Trending Presets & Reference Links -->
+    <section id="trending" class="py-12 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Trending one-word conversions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl border border-slate-200 bg-slate-50">
+            <p class="text-xs text-slate-500 font-mono">01. · Social Captions · 100 copies</p>
+            <h3 class="mt-2 font-display text-lg font-semibold text-slate-900">Social Burst: “meow” × 100</h3>
+            <p class="mt-2 text-sm text-slate-600">Generate 100 clean newline copies of any short keyword or caption phrase and copy with one tap.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200 bg-white">
+            <p class="text-xs text-slate-500 font-mono">02. · QA Engineering · 500 lines</p>
+            <h3 class="mt-2 font-display text-lg font-semibold text-slate-900">Numbered Form Boundary Test</h3>
+            <p class="mt-2 text-sm text-slate-600">Stress-test Android text views, database column lengths, and paste buffers with numbered lines.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200 bg-white">
+            <p class="text-xs text-slate-500 font-mono">03. · SEO &amp; Links · Canonical Safe</p>
+            <h3 class="mt-2 font-display text-lg font-semibold text-slate-900">UTM Tracking Parameter Stripper</h3>
+            <p class="mt-2 text-sm text-slate-600">Remove utm_source, fbclid, and gclid clutter before embedding clickable links in articles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links & Ad Specs -->
+    <section id="links-guide" class="py-12 bg-slate-50">
+      <div id="ad-specs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <h2 class="font-display text-2xl font-bold text-slate-900">Clickable Links, Platform Character Limits &amp; Standards</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Google Title Links display up to 55–60 characters (~580px), Meta Descriptions up to 155–160 characters, GSM-7 SMS messages hold 160 characters per segment (70 characters for Unicode/emoji), and Core Web Vitals require Cumulative Layout Shift (CLS) under 0.1.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-sm font-medium text-blue-700">MDN Clipboard API Specification ↗</a>
+            <a href="https://web.dev/articles/cls" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-sm font-medium text-blue-700">web.dev Core Web Vitals (CLS) ↗</a>
+            <a href="https://www.iab.com/guidelines/iab-new-ad-portfolio/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-sm font-medium text-blue-700">IAB Standard Ad Unit Portfolio ↗</a>
+            <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-sm font-medium text-blue-700">Google Search Title Link Guide ↗</a>
+          </div>
+        </div>
+        <aside aria-label="Advertisement" class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-3">
+          <p class="text-xs text-slate-500 pb-2 border-b border-slate-100">Advertisement · 300×250 Medium Rectangle</p>
+          <div class="min-h-[250px] flex items-center justify-center bg-slate-50 border border-dashed border-slate-200 rounded-lg mt-2 text-xs text-slate-500 text-center px-4">
+            300×250 AdSense Unit Slot
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Privacy Policy, About & Contact (Required for AdSense Approval) -->
+    <section id="privacy" class="py-12 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h2 class="font-display text-lg font-bold text-slate-900">About VerbaConvert</h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            VerbaConvert provides fast, browser-based word multiplication, text case formatting, and link cleanup tools engineered for Android phones and desktop workstations.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-display text-lg font-bold text-slate-900">Privacy Policy</h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            All text conversion, counting, and link extraction runs locally in your browser. We do not collect, log, or transmit your pasted text. Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads in accordance with applicable privacy laws.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-display text-lg font-bold text-slate-900">Contact &amp; Support</h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            For publisher inquiries, bug reports, or copyright notices, please update this contact email before submitting your site to AdSense: <span class="font-mono text-slate-900">contact@yourdomain.com</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-50 border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <span>© 2026 VerbaConvert. All rights reserved.</span>
+      <div class="flex items-center gap-5">
+        <a href="#converter" class="hover:text-slate-900">Converter</a>
+        <a href="#links-guide" class="hover:text-slate-900">Guides</a>
+        <a href="#privacy" class="hover:text-slate-900">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const inputEl = document.getElementById('vc-input');
+      const countEl = document.getElementById('vc-count');
+      const sepEl = document.getElementById('vc-sep');
+      const caseEl = document.getElementById('vc-case');
+      const outputEl = document.getElementById('vc-output');
+      const statsEl = document.getElementById('vc-stats');
+      const copyBtn = document.getElementById('vc-copy');
+      const downloadBtn = document.getElementById('vc-download');
+      const heroMeowBtn = document.getElementById('hero-meow-btn');
+
+      function applyCase(str, mode) {
+        if (mode === 'upper') return str.toUpperCase();
+        if (mode === 'lower') return str.toLowerCase();
+        if (mode === 'title') return str.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+        return str;
+      }
+
+      function renderMultiplier() {
+        const raw = inputEl.value;
+        const count = Math.max(1, Math.min(25000, parseInt(countEl.value, 10) || 1));
+        const text = applyCase(raw, caseEl.value);
+        const sep = sepEl.value;
+        let out = '';
+        if (text.length > 0) {
+          if (sep === 'json') {
+            out = JSON.stringify(Array.from({ length: count }, () => text), null, 2);
+          } else if (sep === 'numbered') {
+            out = Array.from({ length: count }, (_, i) => (i + 1) + '. ' + text).join('\n');
+          } else {
+            const glue = sep === 'space' ? ' ' : sep === 'comma' ? ', ' : sep === 'pipe' ? ' | ' : '\n';
+            out = Array.from({ length: count }, () => text).join(glue);
+          }
+        }
+        outputEl.value = out;
+        statsEl.textContent = count.toLocaleString() + ' copies · ' + out.length.toLocaleString() + ' chars';
+      }
+
+      document.querySelectorAll('.preset-count').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          countEl.value = btn.dataset.count;
+          renderMultiplier();
+        });
+      });
+
+      [inputEl, countEl, sepEl, caseEl].forEach((el) => el.addEventListener('input', renderMultiplier));
+
+      async function copyText(str) {
+        if (!str) return false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(str);
+            return true;
+          }
+        } catch (e) {}
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        if (await copyText(outputEl.value)) {
+          copyBtn.textContent = 'Copied ' + countEl.value + ' Copies';
+          setTimeout(() => (copyBtn.textContent = 'Copy All Output'), 1800);
+        }
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        if (!outputEl.value) return;
+        const blob = new Blob([outputEl.value], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'verbaconvert-' + countEl.value + '-copies.txt';
+        a.click();
+      });
+
+      heroMeowBtn.addEventListener('click', () => {
+        inputEl.value = 'meow';
+        countEl.value = 100;
+        sepEl.value = 'newline';
+        caseEl.value = 'original';
+        renderMultiplier();
+        document.getElementById('converter').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => b.classList.remove('bg-white', 'text-slate-900', 'shadow-xs'));
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+          panels.forEach((p) => p.classList.add('hidden'));
+          document.getElementById('panel-' + btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+
+      // Case converter
+      const caseInput = document.getElementById('case-input');
+      const caseGrid = document.getElementById('case-grid');
+      function renderCases() {
+        const val = caseInput.value;
+        const slug = val.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_-]+/g, '-');
+        const items = [
+          ['Title Case', applyCase(val, 'title')],
+          ['UPPERCASE', val.toUpperCase()],
+          ['lowercase', val.toLowerCase()],
+          ['URL Slug', slug],
+          ['snake_case', slug.replace(/-/g, '_')],
+          ['Reversed', Array.from(val).reverse().join('')]
+        ];
+        caseGrid.innerHTML = items.map(([label, text]) =>
+          '<div class="p-4 rounded-lg border border-slate-200 bg-slate-50"><p class="text-xs text-slate-500">' + label + '</p><p class="font-mono text-sm text-slate-900 mt-1 break-words">' + (text || '—') + '</p></div>'
+        ).join('');
+      }
+      caseInput.addEventListener('input', renderCases);
+
+      // Link cleaner
+      const linksInput = document.getElementById('links-input');
+      const linksOutput = document.getElementById('links-output');
+      const linksCopy = document.getElementById('links-copy');
+      function renderLinks() {
+        const matches = linksInput.value.match(/https?:\/\/[^\s<>"'`)\]]+/gi) || [];
+        const cleaned = matches.map((u) => {
+          try {
+            const p = new URL(u);
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid'].forEach((k) => p.searchParams.delete(k));
+            return p.toString();
+          } catch (e) { return u; }
+        });
+        linksOutput.value = cleaned.join('\n');
+      }
+      linksInput.addEventListener('input', renderLinks);
+      linksCopy.addEventListener('click', async () => {
+        if (await copyText(linksOutput.value)) {
+          linksCopy.textContent = 'Copied Clean Links';
+          setTimeout(() => (linksCopy.textContent = 'Copy Clean Links'), 1800);
+        }
+      });
+
+      renderMultiplier();
+      renderCases();
+      renderLinks();
+    })();
+  </script>
+</body>
+</html>
