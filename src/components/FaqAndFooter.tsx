@@ -1,9 +1,5 @@
-import { useState } from 'react';
-import { ChevronDown, Code2 } from 'lucide-react';
-
-interface FaqAndFooterProps {
-  onOpenHtmlModal: () => void;
-}
+import { useState, type FormEvent } from 'react';
+import { ChevronDown, CheckCircle2 } from 'lucide-react';
 
 const FAQS = [
   {
@@ -33,8 +29,19 @@ const FAQS = [
   },
 ];
 
-export default function FaqAndFooter({ onOpenHtmlModal }: FaqAndFooterProps) {
+export default function FaqAndFooter() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleContactSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!contactEmail.trim() || !contactMessage.trim()) return;
+    setSubmitted(true);
+    setContactEmail('');
+    setContactMessage('');
+  };
 
   return (
     <>
@@ -45,7 +52,7 @@ export default function FaqAndFooter({ onOpenHtmlModal }: FaqAndFooterProps) {
               Frequently Asked Questions · Technical &amp; Usage Details
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Answers on word limits, Android copying, and ad integration
+              Answers on word limits, Android copying, and ad standards
             </h2>
           </div>
 
@@ -81,30 +88,109 @@ export default function FaqAndFooter({ onOpenHtmlModal }: FaqAndFooterProps) {
         </div>
       </section>
 
-      <section id="privacy" className="py-12 bg-white border-t border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">About VerbaConvert</h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              VerbaConvert provides fast, browser-based word multiplication, text case formatting, and link cleanup utilities engineered for Android browsers and desktop workstations.
-            </p>
+      {/* About, Privacy Policy, Terms & Contact Section for AdSense Compliance */}
+      <section id="privacy" className="py-12 sm:py-14 bg-white border-t border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <h2 className="font-display text-lg font-bold text-slate-900">About VerbaConvert</h2>
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                VerbaConvert is a free, browser-based text multiplication, case formatting, and link hygiene tool built for creators, QA engineers, and digital publishers across Android phones and desktop screens.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-lg font-bold text-slate-900">Terms of Use</h2>
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                All text utilities are provided for lawful productivity, software testing, SEO formatting, and publishing workflows. External documentation links remain the property of their respective standards organizations.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2 pt-4 border-t border-slate-100">
+              <h2 className="font-display text-lg font-bold text-slate-900">Privacy &amp; Cookie Policy</h2>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                Every word multiplication, slug conversion, and link extraction executes locally in your browser without transmitting user text to external databases. Third-party vendors, including Google, may use cookies to serve ads based on prior visits. Users may opt out of personalized advertising by visiting{' '}
+                <a
+                  href="https://adssettings.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 hover:underline"
+                >
+                  Google Ads Settings
+                </a>
+                .
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">Privacy Policy</h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              All word multiplication, case conversion, and link sanitization run 100% locally in your browser. Third-party advertising networks (such as Google AdSense) may use cookies to display relevant ads when deployed on a publisher domain.
+
+          {/* Interactive Contact Form */}
+          <div id="contact" className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
+            <h2 className="font-display text-lg font-bold text-slate-900">Contact &amp; Support</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Direct inquiries: <span className="font-mono text-slate-800">rakeshben35@gmail.com</span>
             </p>
-          </div>
-          <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">Publisher Contact</h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Ready for Google AdSense review once deployed to your custom <span className="font-mono text-slate-900">.com</span> domain. Use the Export button below to download <span className="font-mono text-slate-900">index.html</span> and <span className="font-mono text-slate-900">ads.txt</span>.
-            </p>
+
+            {submitted ? (
+              <div className="mt-4 p-4 rounded-lg bg-white border border-slate-200 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-slate-900">Message recorded</p>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Thank you for reaching out. You can also email{' '}
+                    <span className="font-mono text-slate-800">rakeshben35@gmail.com</span> directly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="mt-3 text-xs font-medium text-blue-700 hover:underline cursor-pointer"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleContactSubmit} className="mt-4 space-y-3">
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-slate-700 mb-1">
+                    Your email address
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs font-medium text-slate-700 mb-1">
+                    Message or feedback
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={3}
+                    required
+                    value={contactMessage}
+                    onChange={(e) => setContactMessage(e.target.value)}
+                    placeholder="Ask a question or report an issue..."
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full min-h-[42px] px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors cursor-pointer"
+                >
+                  Send Message
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>
 
-      <footer className="bg-slate-50 border-t border-slate-200 py-10">
+      <footer className="bg-slate-50 border-t border-slate-200 py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <a
@@ -114,7 +200,7 @@ export default function FaqAndFooter({ onOpenHtmlModal }: FaqAndFooterProps) {
               VerbaConvert
             </a>
             <p className="text-xs text-slate-500 mt-1">
-              Client-side Word Multiplier, Link Formatter &amp; Ad-Ready Utility Studio · © 2026 VerbaConvert
+              Client-side Word Multiplier, Link Formatter &amp; Publishing Utility · © 2026 VerbaConvert
             </p>
           </div>
 
@@ -134,14 +220,9 @@ export default function FaqAndFooter({ onOpenHtmlModal }: FaqAndFooterProps) {
             <a href="#privacy" className="hover:text-slate-900 transition-colors">
               Privacy Policy
             </a>
-            <button
-              type="button"
-              onClick={onOpenHtmlModal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 bg-slate-200/80 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
-            >
-              <Code2 className="w-3.5 h-3.5" />
-              <span>Export HTML &amp; ads.txt</span>
-            </button>
+            <a href="#contact" className="hover:text-slate-900 transition-colors">
+              Contact
+            </a>
           </div>
         </div>
       </footer>

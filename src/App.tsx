@@ -9,7 +9,6 @@ import AdSlot from './components/AdSlot';
 import TrendingPresets from './components/TrendingPresets';
 import ResearchGuides from './components/ResearchGuides';
 import FaqAndFooter from './components/FaqAndFooter';
-import HtmlExportModal from './components/HtmlExportModal';
 import type { CaseTransform, SeparatorMode } from './utils/converterEngine';
 
 export default function App() {
@@ -20,7 +19,6 @@ export default function App() {
   const [caseTransform, setCaseTransform] = useState<CaseTransform>('original');
   const [prefix, setPrefix] = useState<string>('');
   const [suffix, setSuffix] = useState<string>('');
-  const [htmlModalOpen, setHtmlModalOpen] = useState<boolean>(false);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -98,13 +96,8 @@ export default function App() {
 
         <ResearchGuides />
 
-        <FaqAndFooter onOpenHtmlModal={() => setHtmlModalOpen(true)} />
+        <FaqAndFooter />
       </main>
-
-      <HtmlExportModal
-        open={htmlModalOpen}
-        onClose={() => setHtmlModalOpen(false)}
-      />
     </div>
   );
 }
