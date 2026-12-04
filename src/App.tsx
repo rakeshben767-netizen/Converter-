@@ -6,6 +6,7 @@ import ConverterWorkbench, {
   type WorkbenchTab,
 } from './components/ConverterWorkbench';
 import AdSlot from './components/AdSlot';
+import LinkBuilderSection from './components/LinkBuilderSection';
 import TrendingPresets from './components/TrendingPresets';
 import ResearchGuides from './components/ResearchGuides';
 import FaqAndFooter from './components/FaqAndFooter';
@@ -84,13 +85,15 @@ export default function App() {
         />
 
         {/* Responsive Leaderboard Ad Placement (728x90 Desktop / 320x50 Android) */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-4">
           <AdSlot
             variant="leaderboard"
             slotId="5920384710"
             label="Advertisement"
           />
         </div>
+
+        <LinkBuilderSection />
 
         <TrendingPresets onApplyPreset={handleApplyPreset} />
 

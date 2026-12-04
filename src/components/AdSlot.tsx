@@ -13,36 +13,30 @@ export default function AdSlot({
 
   return (
     <aside
-      aria-label={`${label} placement`}
+      aria-label={label}
       data-ad-slot={slotId}
-      className={`w-full ${isLeaderboard ? 'my-6' : 'my-0'}`}
+      className={`w-full ${isLeaderboard ? 'my-4' : 'my-0'}`}
     >
       <div
-        className={`mx-auto bg-white border border-slate-200 rounded-xl overflow-hidden ${
+        className={`mx-auto rounded-xl border border-slate-200/80 bg-white/70 overflow-hidden ${
           isLeaderboard
-            ? 'max-w-[760px] min-h-[106px] sm:min-h-[118px]'
-            : 'w-full max-w-[336px] min-h-[278px]'
-        } flex flex-col justify-between p-3`}
+            ? 'max-w-[760px] min-h-[98px] sm:min-h-[108px]'
+            : 'w-full max-w-[336px] min-h-[268px]'
+        } flex flex-col justify-between p-2.5`}
       >
-        <div className="flex items-center justify-between gap-3 text-[11px] text-slate-400 pb-2 border-b border-slate-100">
-          <span className="font-medium text-slate-500">{label}</span>
+        <div className="flex items-center justify-between gap-2 text-[10px] tracking-wide text-slate-400">
+          <span>{label}</span>
           <span className="font-mono tabular-nums">
-            {isLeaderboard ? '728×90 · 320×50' : '300×250'}
+            {isLeaderboard ? '728×90 / 320×50' : '300×250'}
           </span>
         </div>
 
+        {/* Fixed-height CLS-safe container ready for async ad scripts */}
         <div
-          className={`flex-1 flex flex-col items-center justify-center text-center rounded-lg bg-slate-50/70 mt-2 px-4 ${
-            isLeaderboard ? 'min-h-[64px] sm:min-h-[76px] py-2' : 'min-h-[214px] py-6'
+          className={`w-full rounded-lg bg-slate-50/50 mt-1.5 ${
+            isLeaderboard ? 'min-h-[64px] sm:min-h-[76px]' : 'min-h-[228px]'
           }`}
-        >
-          <p className="text-xs font-medium text-slate-500">
-            Sponsored Display Space
-          </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">
-            Reserved layout height · Zero visual shift
-          </p>
-        </div>
+        />
       </div>
     </aside>
   );

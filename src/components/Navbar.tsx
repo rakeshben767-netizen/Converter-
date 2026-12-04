@@ -7,8 +7,8 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Converter', href: '#converter' },
+  { label: 'Link Builder', href: '#links' },
   { label: 'Trending', href: '#trending' },
-  { label: 'Links & SEO', href: '#links-guide' },
   { label: 'Ad Specs', href: '#ad-architecture' },
   { label: 'FAQ', href: '#faq' },
 ];

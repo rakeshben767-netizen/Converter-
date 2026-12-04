@@ -1,4 +1,4 @@
-import { useMemo, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useState, type RefObject } from 'react';
 import {
   Copy,
   Check,
@@ -92,10 +92,18 @@ export default function ConverterWorkbench({
   inputRef,
 }: ConverterWorkbenchProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [countInputText, setCountInputText] = useState<string>(String(copyCount));
   const [linkOutputFormat, setLinkOutputFormat] = useState<'clean' | 'html' | 'markdown'>('clean');
   const [linkInput, setLinkInput] = useState<string>(
     'Check our launch specs at https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API?utm_source=newsletter&utm_campaign=launch_2026 and web performance targets at https://web.dev/articles/cls?fbclid=IwAR3x9DemoTrackingParam'
   );
+
+  useEffect(() => {
+    setCountInputText((prev) => {
+      if (prev === '' && copyCount === 1) return prev;
+      return String(copyCount);
+    });
+  }, [copyCount]);
 
   const multipliedOutput = useMemo(
     () =>
@@ -267,29 +275,56 @@ export default function ConverterWorkbench({
                       type="number"
                       min={1}
                       max={25000}
-                      value={copyCount}
+                      value={countInputText}
                       onChange={(e) => {
-                        const next = parseInt(e.target.value, 10);
-                        onCopyCountChange(Number.isNaN(next) ? 1 : Math.min(25000, Math.max(1, next)));
+                        const raw = e.target.value;
+                        setCountInputText(raw);
+                        if (raw === '') {
+                          return;
+                        }
+                        const next = parseInt(raw, 10);
+                        if (!Number.isNaN(next)) {
+                          onCopyCountChange(Math.min(25000, Math.max(1, next)));
+                        }
+                      }}
+                      onBlur={() => {
+                        if (countInputText.trim() === '') {
+                          setCountInputText(String(copyCount));
+                        } else {
+                          const next = parseInt(countInputText, 10);
+                          const clamped = Number.isNaN(next)
+                            ? 1
+                            : Math.min(25000, Math.max(1, next));
+                          onCopyCountChange(clamped);
+                          setCountInputText(String(clamped));
+                        }
                       }}
                       className="w-28 min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono tabular-nums text-slate-900 text-right focus:outline-none focus:ring-2 focus:ring-blue-700"
                     />
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    {QUICK_COUNTS.map((preset) => (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => onCopyCountChange(preset)}
-                        className={`min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-mono tabular-nums font-medium border transition-colors whitespace-nowrap cursor-pointer ${
-                          copyCount === preset
-                            ? 'bg-blue-700 text-white border-blue-700'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
-                      >
-                        {preset.toLocaleString()}×
-                      </button>
-                    ))}
+                    {QUICK_COUNTS.map((preset) => {
+                      const isActive =
+                        countInputText !== '' && copyCount === preset;
+                      return (
+                        <button
+                          key={preset}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => {
+                            setCountInputText(String(preset));
+                            onCopyCountChange(preset);
+                          }}
+                          className={`min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-mono tabular-nums font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                            isActive
+                              ? 'bg-blue-700 text-white border-blue-700'
+                              : 'bg-slate-50 text-slate-900 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {preset.toLocaleString()}×
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -307,7 +342,7 @@ export default function ConverterWorkbench({
                         className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                           separator === opt.id
                             ? 'bg-slate-900 text-white border-slate-900'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                            : 'bg-white text-slate-900 border-slate-200 hover:bg-slate-100'
                         }`}
                       >
                         {opt.label}
@@ -316,28 +351,40 @@ export default function ConverterWorkbench({
                   </div>
                 </div>
 
-                {/* Optional Case + Prefix / Suffix */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div>
-                    <label
-                      htmlFor="multiplier-case"
-                      className="block text-xs font-medium text-slate-600 mb-1"
-                    >
-                      Case style
-                    </label>
-                    <select
-                      id="multiplier-case"
-                      value={caseTransform}
-                      onChange={(e) => onCaseTransformChange(e.target.value as CaseTransform)}
-                      className="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
-                    >
-                      <option value="original">Keep Original</option>
-                      <option value="upper">UPPERCASE</option>
-                      <option value="lower">lowercase</option>
-                      <option value="title">Title Case</option>
-                      <option value="slug">url-slug</option>
-                    </select>
+                {/* Case Converter 1-Tap Control */}
+                <div>
+                  <span className="block text-sm font-medium text-slate-800 mb-2">
+                    Case converter
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {(
+                      [
+                        { id: 'original', label: 'Original' },
+                        { id: 'upper', label: 'UPPERCASE' },
+                        { id: 'lower', label: 'lowercase' },
+                        { id: 'title', label: 'Title Case' },
+                        { id: 'slug', label: 'url-slug' },
+                      ] as const
+                    ).map((mode) => (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        aria-pressed={caseTransform === mode.id}
+                        onClick={() => onCaseTransformChange(mode.id)}
+                        className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                          caseTransform === mode.id
+                            ? 'bg-blue-700 text-white border-blue-700'
+                            : 'bg-slate-50 text-slate-900 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
                   </div>
+                </div>
+
+                {/* Optional Prefix / Suffix */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
                     <label
                       htmlFor="multiplier-prefix"

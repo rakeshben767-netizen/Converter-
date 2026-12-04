@@ -1,5 +1,40 @@
 import { useState, type FormEvent } from 'react';
-import { ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, CheckCircle2, X } from 'lucide-react';
+
+type PolicyTopic = 'about' | 'privacy' | 'terms';
+
+const POLICY_CONTENT: Record<
+  PolicyTopic,
+  { title: string; subtitle: string; paragraphs: string[] }
+> = {
+  about: {
+    title: 'About & How VerbaConvert Works',
+    subtitle: 'Client-side word multiplication, case conversion, and link formatting',
+    paragraphs: [
+      'VerbaConvert is a browser-based productivity utility built for writers, social media managers, QA testers, and developers on Android and desktop devices.',
+      'Enter any word or phrase, choose a preset or custom copy count between 1 and 25,000, pick your separator (New Line, Space, Comma, Numbered List, Pipe, HTML, or JSON) and case format, and copy the result in one tap.',
+      'The Link Builder & Cleaner parses pasted URLs locally, strips common campaign tracking parameters (such as utm_source, utm_medium, utm_campaign, fbclid, and gclid), validates http/https protocols, and formats clean clickable links.',
+    ],
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    subtitle: 'Local browser execution & advertising cookie disclosure',
+    paragraphs: [
+      'All text multiplication, case transformation, byte measurement, and URL cleaning happen 100% locally inside your web browser. VerbaConvert does not transmit, store, or log the text or links you enter into any remote database.',
+      'If advertising services such as Google AdSense are enabled on this domain, third-party vendors may use cookies or device identifiers to serve ads based on a user’s prior visits to this or other websites.',
+      'You can manage or opt out of personalized advertising at any time through Google Ads Settings (adssettings.google.com) or your browser cookie controls.',
+    ],
+  },
+  terms: {
+    title: 'Terms of Use & Disclaimer',
+    subtitle: 'Lawful utility usage and standard disclaimer',
+    paragraphs: [
+      'VerbaConvert is provided “as is” without warranties of any kind. Users are solely responsible for verifying copied output, character limits, and URLs before publishing or sending to third-party platforms.',
+      'You agree to use the word multiplier and link formatting tools strictly for lawful productivity, software QA testing, editorial preparation, and personal workflows—not for spam or automated abuse.',
+      'External reference links on this site point to official standards documentation (such as MDN, web.dev, IAB, and Google Search Central) and remain governed by their respective organizations.',
+    ],
+  },
+};
 
 const FAQS = [
   {
@@ -15,12 +50,12 @@ const FAQS = [
   {
     question: 'How do the reserved advertisement slots protect page speed and Core Web Vitals?',
     answer:
-      'Both the 728×90 / 320×50 leaderboard slot and the 300×250 in-content rectangle lock fixed minimum heights before asynchronous ad tags load. This keeps Cumulative Layout Shift (CLS) at 0.00 and maintains 24px spacing away from interactive converter controls.',
+      'Both the 728×90 / 320×50 leaderboard slot and the 300×250 in-content rectangle lock fixed minimum heights before asynchronous ad scripts load, keeping Cumulative Layout Shift (CLS) near zero.',
   },
   {
-    question: 'What happens to URLs pasted into the Link & URL Builder?',
+    question: 'What happens to URLs pasted into the Link Builder & Cleaner?',
     answer:
-      'The Link Builder extracts every http:// and https:// URL locally in your browser, strips common tracking query keys (utm_source, utm_medium, utm_campaign, fbclid, gclid), verifies clickable links with rel="noopener noreferrer", and formats bulk Markdown or HTML anchor lists.',
+      'The Link Builder validates http:// and https:// URLs locally in your browser, strips common tracking query keys (utm_source, utm_medium, utm_campaign, fbclid, gclid), and lets you repeat or format them for Markdown or HTML.',
   },
   {
     question: 'Is any entered text, keyword, or link sent to an external server?',
@@ -31,6 +66,8 @@ const FAQS = [
 
 export default function FaqAndFooter() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [expandedPolicy, setExpandedPolicy] = useState<PolicyTopic>('about');
+  const [modalTopic, setModalTopic] = useState<PolicyTopic | null>(null);
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -88,46 +125,66 @@ export default function FaqAndFooter() {
         </div>
       </section>
 
-      {/* About, Privacy Policy, Terms & Contact Section for AdSense Compliance */}
+      {/* Expandable Policy Readiness & Contact Section */}
       <section id="privacy" className="py-12 sm:py-14 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">About VerbaConvert</h2>
-              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                VerbaConvert is a free, browser-based text multiplication, case formatting, and link hygiene tool built for creators, QA engineers, and digital publishers across Android phones and desktop screens.
-              </p>
+          {/* Left: Compact Expandable About, Privacy Policy & Terms */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-xl font-bold text-slate-900">
+                  Site Policies &amp; Documentation
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Transparent browser processing, cookie notice, and usage terms
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1 p-1 bg-slate-100 rounded-lg">
+                {(
+                  [
+                    { id: 'about', label: 'About / How It Works' },
+                    { id: 'privacy', label: 'Privacy Policy' },
+                    { id: 'terms', label: 'Terms & Disclaimer' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setExpandedPolicy(tab.id)}
+                    className={`min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                      expandedPolicy === tab.id
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">Terms of Use</h2>
-              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                All text utilities are provided for lawful productivity, software testing, SEO formatting, and publishing workflows. External documentation links remain the property of their respective standards organizations.
-              </p>
-            </div>
-
-            <div className="sm:col-span-2 pt-4 border-t border-slate-100">
-              <h2 className="font-display text-lg font-bold text-slate-900">Privacy &amp; Cookie Policy</h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Every word multiplication, slug conversion, and link extraction executes locally in your browser without transmitting user text to external databases. Third-party vendors, including Google, may use cookies to serve ads based on prior visits. Users may opt out of personalized advertising by visiting{' '}
-                <a
-                  href="https://adssettings.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 hover:underline"
-                >
-                  Google Ads Settings
-                </a>
-                .
-              </p>
+            <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+              <div>
+                <h3 className="font-display text-base font-bold text-slate-900">
+                  {POLICY_CONTENT[expandedPolicy].title}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {POLICY_CONTENT[expandedPolicy].subtitle}
+                </p>
+              </div>
+              <div className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                {POLICY_CONTENT[expandedPolicy].paragraphs.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Interactive Contact Form */}
+          {/* Right: Interactive Contact Form */}
           <div id="contact" className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
             <h2 className="font-display text-lg font-bold text-slate-900">Contact &amp; Support</h2>
             <p className="mt-1 text-xs text-slate-500">
-              Direct inquiries: <span className="font-mono text-slate-800">rakeshben35@gmail.com</span>
+              Direct inquiries: <span className="font-mono text-slate-800">watchrewards99@gmail.com</span>
             </p>
 
             {submitted ? (
@@ -137,7 +194,7 @@ export default function FaqAndFooter() {
                   <p className="text-sm font-medium text-slate-900">Message recorded</p>
                   <p className="text-xs text-slate-600 mt-1">
                     Thank you for reaching out. You can also email{' '}
-                    <span className="font-mono text-slate-800">rakeshben35@gmail.com</span> directly.
+                    <span className="font-mono text-slate-800">watchrewards99@gmail.com</span> directly.
                   </p>
                   <button
                     type="button"
@@ -200,32 +257,89 @@ export default function FaqAndFooter() {
               VerbaConvert
             </a>
             <p className="text-xs text-slate-500 mt-1">
-              Client-side Word Multiplier, Link Formatter &amp; Publishing Utility · © 2026 VerbaConvert
+              Client-side Word Multiplier, Link Builder &amp; Text Utility · © 2026 VerbaConvert
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
             <a href="#converter" className="hover:text-slate-900 transition-colors">
               Converter
             </a>
-            <a href="#trending" className="hover:text-slate-900 transition-colors">
-              Trending
+            <a href="#links" className="hover:text-slate-900 transition-colors">
+              Link Builder
             </a>
-            <a href="#links-guide" className="hover:text-slate-900 transition-colors">
-              Links &amp; SEO
-            </a>
-            <a href="#ad-architecture" className="hover:text-slate-900 transition-colors">
-              Ad Specs
-            </a>
-            <a href="#privacy" className="hover:text-slate-900 transition-colors">
+            <button
+              type="button"
+              onClick={() => setModalTopic('about')}
+              className="hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              About
+            </button>
+            <button
+              type="button"
+              onClick={() => setModalTopic('privacy')}
+              className="hover:text-slate-900 transition-colors cursor-pointer"
+            >
               Privacy Policy
-            </a>
+            </button>
+            <button
+              type="button"
+              onClick={() => setModalTopic('terms')}
+              className="hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              Terms &amp; Disclaimer
+            </button>
             <a href="#contact" className="hover:text-slate-900 transition-colors">
               Contact
             </a>
           </div>
         </div>
       </footer>
+
+      {/* Compact Policy Modal */}
+      {modalTopic && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="policy-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-lg bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+              <div>
+                <h2 id="policy-modal-title" className="font-display text-lg font-bold text-slate-900">
+                  {POLICY_CONTENT[modalTopic].title}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {POLICY_CONTENT[modalTopic].subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalTopic(null)}
+                aria-label="Close dialog"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-3 text-sm text-slate-600 leading-relaxed max-h-[65vh] overflow-y-auto">
+              {POLICY_CONTENT[modalTopic].paragraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+            <div className="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setModalTopic(null)}
+                className="min-h-[38px] px-4 py-1.5 text-xs sm:text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

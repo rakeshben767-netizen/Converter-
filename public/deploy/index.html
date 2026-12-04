@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>VerbaConvert — Word Multiplier, Case &amp; Link Converter Studio</title>
+  <meta name="description" content="Convert one word into 100 or 25,000+ formatted copies instantly on Android and desktop. Includes active presets, case converter, tracking-free link builder, and AdSense-ready layout." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html { font-family: 'DM Sans', system-ui, sans-serif; scroll-padding-top: 5rem; }
+    h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+    h1, h2 { text-wrap: balance; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-700 selection:text-white">
+  <header class="sticky top-0 z-40 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <a href="#top" class="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">VerbaConvert</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#converter" class="hover:text-slate-900 whitespace-nowrap">Converter</a>
+        <a href="#links" class="hover:text-slate-900 whitespace-nowrap">Link Builder</a>
+        <a href="#trending" class="hover:text-slate-900 whitespace-nowrap">Trending</a>
+        <a href="#ad-specs" class="hover:text-slate-900 whitespace-nowrap">Limits</a>
+        <a href="#policies" class="hover:text-slate-900 whitespace-nowrap">Policies</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#converter" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap">Start Converting</a>
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white">☰</button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="#converter" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Converter</a>
+      <a href="#links" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Link Builder</a>
+      <a href="#trending" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Trending</a>
+      <a href="#ad-specs" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Platform Limits</a>
+      <a href="#policies" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Policies &amp; Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pt-10 pb-12 sm:pt-14 sm:pb-14 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs sm:text-sm font-medium text-slate-500">Precision Text &amp; Link Converter · Android &amp; Desktop Responsive</p>
+          <h1 class="mt-4 font-display font-bold tracking-tight text-slate-900 leading-[1.08]" style="font-size: clamp(2.25rem, 4vw, 3.5rem);">Turn one word into 100 or 10,000 formatted copies in one click.</h1>
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">Enter any word such as <code class="font-mono bg-slate-200/80 px-1.5 py-0.5 rounded text-slate-900">meow</code>, multiply up to 25,000 copies, convert cases, clean tracking links, and copy cleanly on Android or desktop.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#converter" class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm sm:text-base font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg">Open Live Converter</a>
+            <button id="hero-meow-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 text-sm sm:text-base font-medium text-slate-900 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg cursor-pointer">Try “meow” × 100 Copies</button>
+          </div>
+        </div>
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-slate-200">
+          <div><p class="font-display text-2xl font-bold tabular-nums">1 → 25,000</p><p class="text-sm font-medium text-slate-700">Word copy range</p></div>
+          <div><p class="font-display text-2xl font-bold tabular-nums">&lt; 12 ms</p><p class="text-sm font-medium text-slate-700">Client-side render</p></div>
+          <div><p class="font-display text-2xl font-bold tabular-nums">0.00 CLS</p><p class="text-sm font-medium text-slate-700">Reserved ad slots</p></div>
+          <div><p class="font-display text-2xl font-bold tabular-nums">44px+</p><p class="text-sm font-medium text-slate-700">Android tap targets</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="converter" class="py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold">Word Multiplier &amp; Case Converter</h2>
+              <p class="text-sm text-slate-500">Multiply any word or phrase up to 25,000 times with live stats and case conversion.</p>
+            </div>
+            <button id="vc-reset" type="button" class="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg self-start cursor-pointer">Reset to “meow” × 100</button>
+          </div>
+          <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-5">
+              <div>
+                <label for="vc-input" class="block text-sm font-medium text-slate-800 mb-2">Source word or phrase</label>
+                <textarea id="vc-input" rows="3" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-700">meow</textarea>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <label for="vc-count" class="text-sm font-medium text-slate-800">How many copies? (1–25,000)</label>
+                  <input id="vc-count" type="number" min="1" max="25000" value="100" class="w-28 min-h-[40px] rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-mono tabular-nums text-right" />
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                  <button type="button" data-count="10" class="vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">10x</button>
+                  <button type="button" data-count="50" class="vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">50x</button>
+                  <button type="button" data-count="100" class="vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium bg-blue-700 text-white border-blue-700 cursor-pointer">100x</button>
+                  <button type="button" data-count="500" class="vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">500x</button>
+                  <button type="button" data-count="1000" class="vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">1,000x</button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-sm font-medium text-slate-800 mb-2">Separator format</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-sep="newline" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-900 text-white border-slate-900 cursor-pointer">New Line</button>
+                  <button type="button" data-sep="space" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Space</button>
+                  <button type="button" data-sep="comma" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Comma</button>
+                  <button type="button" data-sep="numbered" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Numbered List</button>
+                  <button type="button" data-sep="pipe" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Pipe</button>
+                  <button type="button" data-sep="json" class="vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">JSON</button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-sm font-medium text-slate-800 mb-2">Case converter</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-case="original" class="vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-blue-700 text-white border-blue-700 cursor-pointer">Original</button>
+                  <button type="button" data-case="upper" class="vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">UPPERCASE</button>
+                  <button type="button" data-case="lower" class="vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">lowercase</button>
+                  <button type="button" data-case="title" class="vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Title Case</button>
+                  <button type="button" data-case="slug" class="vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">url-slug</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label for="vc-prefix" class="block text-xs font-medium text-slate-600 mb-1">Prefix</label><input id="vc-prefix" type="text" placeholder="e.g. #" class="w-full min-h-[40px] rounded-lg border border-slate-300 px-3 text-sm font-mono" /></div>
+                <div><label for="vc-suffix" class="block text-xs font-medium text-slate-600 mb-1">Suffix</label><input id="vc-suffix" type="text" placeholder="e.g. !" class="w-full min-h-[40px] rounded-lg border border-slate-300 px-3 text-sm font-mono" /></div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <span id="vc-stats" class="text-xs text-slate-500 font-mono tabular-nums">100 copies</span>
+                <div class="flex gap-2">
+                  <button id="vc-download" type="button" class="min-h-[40px] px-3.5 py-2 text-xs font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Download .TXT</button>
+                  <button id="vc-copy" type="button" class="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer">Copy All Output</button>
+                </div>
+              </div>
+              <textarea id="vc-output" readonly rows="13" class="w-full flex-1 min-h-[290px] rounded-lg border border-slate-200 bg-slate-50 p-4 font-mono text-xs sm:text-sm text-slate-800"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside aria-label="Advertisement" class="max-w-[760px] mx-auto px-4 mt-8">
+        <div class="rounded-xl border border-slate-200/80 bg-white/70 p-2.5 min-h-[98px] flex flex-col justify-between">
+          <div class="flex justify-between text-[10px] text-slate-400"><span>Advertisement</span><span class="font-mono">728×90 / 320×50</span></div>
+          <div class="w-full min-h-[64px] rounded-lg bg-slate-50/50 mt-1.5"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="links" class="py-10 sm:py-14 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium text-slate-500">Link Builder &amp; Cleaner</p>
+              <h2 class="mt-1 font-display text-xl sm:text-2xl font-bold">Strip tracking parameters, validate links, and format in one click</h2>
+            </div>
+            <button id="links-clear" type="button" class="min-h-[40px] px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg self-start cursor-pointer">Clear URLs</button>
+          </div>
+          <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <label for="links-input" class="block text-sm font-medium text-slate-800 mb-2">Paste one or more URLs</label>
+                <textarea id="links-input" rows="5" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-mono">https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API?utm_source=newsletter&amp;utm_campaign=launch
+https://web.dev/articles/cls?fbclid=IwAR3demo&amp;utm_medium=social
+https://www.iab.com/guidelines/iab-new-ad-portfolio/?gclid=TeSt123</textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <span class="block text-xs font-medium text-slate-600 mb-1.5">Output format</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-link-fmt="clean" class="link-fmt-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-blue-700 text-white border-blue-700 cursor-pointer">Clean URLs</button>
+                    <button type="button" data-link-fmt="numbered" class="link-fmt-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Numbered</button>
+                    <button type="button" data-link-fmt="html" class="link-fmt-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">HTML &lt;a&gt;</button>
+                    <button type="button" data-link-fmt="markdown" class="link-fmt-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium bg-slate-50 text-slate-900 border-slate-200 cursor-pointer">Markdown</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="links-repeat" class="block text-xs font-medium text-slate-600 mb-1.5">Repeat each link (1–500×)</label>
+                  <div class="flex items-center gap-3">
+                    <input id="links-repeat" type="number" min="1" max="500" value="1" class="w-24 min-h-[40px] rounded-lg border border-slate-300 px-3 text-sm font-mono tabular-nums" />
+                    <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer"><input id="links-dedupe" type="checkbox" checked class="w-4 h-4" /><span>Remove duplicates</span></label>
+                  </div>
+                </div>
+              </div>
+              <div id="links-invalid-box" class="hidden p-3.5 rounded-lg border border-amber-200 bg-amber-50 text-xs text-amber-900"></div>
+              <div id="links-preview-list" class="max-h-44 overflow-y-auto space-y-2"></div>
+            </div>
+            <div class="lg:col-span-6 flex flex-col">
+              <div class="flex items-center justify-between gap-3 mb-2">
+                <span id="links-stats" class="text-xs text-slate-500 font-mono tabular-nums">3 valid links</span>
+                <button id="links-copy" type="button" class="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer">Copy Cleaned Links</button>
+              </div>
+              <textarea id="links-output" readonly rows="12" class="w-full flex-1 min-h-[280px] rounded-lg border border-slate-200 bg-slate-50 p-4 font-mono text-xs sm:text-sm text-slate-800"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trending" class="py-12 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Trending conversions ready to load</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-4">
+            <div><p class="text-xs text-slate-500 font-mono">01. · 100 copies</p><h3 class="mt-2 font-display text-lg font-semibold">Social Burst: “meow” × 100</h3><p class="mt-2 text-sm text-slate-600">Generate 100 clean newline copies of any word and copy immediately.</p></div>
+            <button type="button" data-quick-word="meow" data-quick-count="100" data-quick-sep="newline" data-quick-case="original" class="quick-load-btn self-start min-h-[40px] px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg cursor-pointer">Load “meow” × 100</button>
+          </article>
+          <article class="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between gap-4">
+            <div><p class="text-xs text-slate-500 font-mono">02. · 500 lines</p><h3 class="mt-2 font-display text-lg font-semibold">Numbered List Stress Test</h3><p class="mt-2 text-sm text-slate-600">Generate 500 numbered lines for Android &amp; web QA boundary checks.</p></div>
+            <button type="button" data-quick-word="Viewport test item" data-quick-count="500" data-quick-sep="numbered" data-quick-case="original" class="quick-load-btn self-start min-h-[40px] px-4 py-2 text-xs font-medium text-slate-900 bg-slate-50 border border-slate-300 rounded-lg cursor-pointer">Load 500 Lines</button>
+          </article>
+          <article class="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between gap-4">
+            <div><p class="text-xs text-slate-500 font-mono">03. · 50 slugs</p><h3 class="mt-2 font-display text-lg font-semibold">Hashtag &amp; Slug Matrix</h3><p class="mt-2 text-sm text-slate-600">Convert phrases into lowercase URL-safe slugs with space separation.</p></div>
+            <button type="button" data-quick-word="Digital Converter Tools" data-quick-count="50" data-quick-sep="space" data-quick-case="slug" class="quick-load-btn self-start min-h-[40px] px-4 py-2 text-xs font-medium text-slate-900 bg-slate-50 border border-slate-300 rounded-lg cursor-pointer">Load 50 Slugs</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ad-specs" class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <h2 class="font-display text-2xl font-bold">Platform Character Limits &amp; Standards</h2>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead><tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600"><th class="py-3 px-4">Platform</th><th class="py-3 px-4">Limit</th><th class="py-3 px-4">Notes</th></tr></thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr><td class="py-3 px-4 font-medium">Google Title Link</td><td class="py-3 px-4 font-mono text-xs">55–60 chars</td><td class="py-3 px-4 text-xs text-slate-600">Avoid truncation on Android SERPs.</td></tr>
+                <tr><td class="py-3 px-4 font-medium">Meta Description</td><td class="py-3 px-4 font-mono text-xs">150–160 chars</td><td class="py-3 px-4 text-xs text-slate-600">Mobile snippets trim near 125 chars.</td></tr>
+                <tr><td class="py-3 px-4 font-medium">SMS (GSM-7 / Unicode)</td><td class="py-3 px-4 font-mono text-xs">160 / 70 chars</td><td class="py-3 px-4 text-xs text-slate-600">Emojis switch messages to 70-char segments.</td></tr>
+                <tr><td class="py-3 px-4 font-medium">Safe Browser URL</td><td class="py-3 px-4 font-mono text-xs">2,048 chars</td><td class="py-3 px-4 text-xs text-slate-600">Strip utm_* and fbclid for clean sharing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white text-sm font-medium text-blue-700">MDN Clipboard API Specification ↗</a>
+            <a href="https://web.dev/articles/cls" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white text-sm font-medium text-blue-700">web.dev Core Web Vitals (CLS) ↗</a>
+            <a href="https://www.iab.com/guidelines/iab-new-ad-portfolio/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white text-sm font-medium text-blue-700">IAB Standard Ad Unit Portfolio ↗</a>
+            <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 bg-white text-sm font-medium text-blue-700">Google Search Title Link Guide ↗</a>
+          </div>
+        </div>
+        <aside aria-label="Advertisement" class="lg:col-span-4 w-full max-w-[336px] mx-auto rounded-xl border border-slate-200/80 bg-white/70 p-2.5 min-h-[268px] flex flex-col justify-between">
+          <div class="flex justify-between text-[10px] text-slate-400"><span>Advertisement</span><span class="font-mono">300×250</span></div>
+          <div class="w-full min-h-[228px] rounded-lg bg-slate-50/50 mt-1.5"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="policies" class="py-12 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-display text-xl font-bold">Site Policies &amp; How It Works</h2>
+            <div class="flex flex-wrap gap-1 p-1 bg-slate-100 rounded-lg">
+              <button type="button" data-policy-tab="about" class="policy-tab-btn min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md bg-white text-slate-900 shadow-xs cursor-pointer">About / How It Works</button>
+              <button type="button" data-policy-tab="privacy" class="policy-tab-btn min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 cursor-pointer">Privacy Policy</button>
+              <button type="button" data-policy-tab="terms" class="policy-tab-btn min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 cursor-pointer">Terms &amp; Disclaimer</button>
+            </div>
+          </div>
+          <div id="policy-about" class="policy-panel p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-sm text-slate-600">
+            <h3 class="font-display text-base font-bold text-slate-900">About &amp; How VerbaConvert Works</h3>
+            <p>VerbaConvert provides fast, client-side text multiplication, case transformation, and URL cleaning tools for Android phones and desktop browsers.</p>
+          </div>
+          <div id="policy-privacy" class="policy-panel hidden p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-sm text-slate-600">
+            <h3 class="font-display text-base font-bold text-slate-900">Privacy Policy</h3>
+            <p>All word multiplication and link cleaning run 100% locally in your browser. Third-party ad partners (such as Google AdSense) may use cookies; manage ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">adssettings.google.com</a>.</p>
+          </div>
+          <div id="policy-terms" class="policy-panel hidden p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-sm text-slate-600">
+            <h3 class="font-display text-base font-bold text-slate-900">Terms of Use &amp; Disclaimer</h3>
+            <p>VerbaConvert is provided as-is for lawful productivity, QA testing, and publishing workflows. Users are responsible for verifying copied output before publishing.</p>
+          </div>
+        </div>
+        <div id="contact" class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
+          <h2 class="font-display text-lg font-bold">Contact &amp; Support</h2>
+          <p class="mt-1 text-xs text-slate-500">Email: <span class="font-mono text-slate-800">watchrewards99@gmail.com</span></p>
+          <form id="contact-form" class="mt-4 space-y-3">
+            <input id="contact-email" type="email" required placeholder="you@example.com" class="w-full min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 text-sm" />
+            <textarea id="contact-msg" rows="3" required placeholder="Message..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea>
+            <button type="submit" class="w-full min-h-[42px] px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg cursor-pointer">Send Message</button>
+            <p id="contact-status" class="hidden text-xs font-medium text-blue-700">Message recorded. Reach watchrewards99@gmail.com anytime.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-50 border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4 text-xs sm:text-sm text-slate-600">
+      <div><span class="font-display font-bold text-slate-900">VerbaConvert</span> · © 2026 VerbaConvert</div>
+      <div class="flex flex-wrap gap-6">
+        <a href="#converter" class="hover:text-slate-900">Converter</a>
+        <a href="#links" class="hover:text-slate-900">Link Builder</a>
+        <a href="#policies" class="hover:text-slate-900">Privacy &amp; Terms</a>
+        <a href="#contact" class="hover:text-slate-900">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+      async function copyText(str) {
+        if (!str) return false;
+        try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(str); return true; } } catch (e) {}
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      const inputEl = document.getElementById('vc-input');
+      const countEl = document.getElementById('vc-count');
+      const prefixEl = document.getElementById('vc-prefix');
+      const suffixEl = document.getElementById('vc-suffix');
+      const outputEl = document.getElementById('vc-output');
+      const statsEl = document.getElementById('vc-stats');
+      const copyBtn = document.getElementById('vc-copy');
+      const downloadBtn = document.getElementById('vc-download');
+      const presetBtns = document.querySelectorAll('.vc-preset');
+      const sepBtns = document.querySelectorAll('.vc-sep-btn');
+      const caseBtns = document.querySelectorAll('.vc-case-btn');
+      let sep = 'newline', mode = 'original';
+
+      function toCase(s, m) {
+        if (m === 'upper') return s.toUpperCase();
+        if (m === 'lower') return s.toLowerCase();
+        if (m === 'title') return s.replace(/\w\S*/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+        if (m === 'slug') return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_-]+/g, '-');
+        return s;
+      }
+
+      function syncPresets() {
+        const n = countEl.value.trim() === '' ? null : parseInt(countEl.value, 10);
+        presetBtns.forEach((b) => {
+          const active = n !== null && n === parseInt(b.dataset.count, 10);
+          b.className = 'vc-preset min-h-[40px] rounded-lg border text-xs font-mono font-medium cursor-pointer ' +
+            (active ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-900 border-slate-200 hover:bg-slate-100');
+        });
+      }
+
+      function render() {
+        const n = Math.max(1, Math.min(25000, parseInt(countEl.value, 10) || 1));
+        const val = prefixEl.value + toCase(inputEl.value, mode) + suffixEl.value;
+        let out = '';
+        if (inputEl.value.length > 0) {
+          if (sep === 'json') out = JSON.stringify(Array.from({ length: n }, () => val), null, 2);
+          else if (sep === 'numbered') out = Array.from({ length: n }, (_, i) => (i + 1) + '. ' + val).join('\n');
+          else out = Array.from({ length: n }, () => val).join(sep === 'space' ? ' ' : sep === 'comma' ? ', ' : sep === 'pipe' ? ' | ' : '\n');
+        }
+        outputEl.value = out;
+        statsEl.textContent = n.toLocaleString() + ' copies · ' + (out.trim() ? out.trim().split(/\s+/).length : 0).toLocaleString() + ' words · ' + out.length.toLocaleString() + ' chars';
+        syncPresets();
+      }
+
+      presetBtns.forEach((b) => b.addEventListener('click', () => { countEl.value = b.dataset.count; render(); }));
+      sepBtns.forEach((b) => b.addEventListener('click', () => {
+        sep = b.dataset.sep;
+        sepBtns.forEach((x) => x.className = 'vc-sep-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ' + (x.dataset.sep === sep ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-900 border-slate-200'));
+        render();
+      }));
+      caseBtns.forEach((b) => b.addEventListener('click', () => {
+        mode = b.dataset.case;
+        caseBtns.forEach((x) => x.className = 'vc-case-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ' + (x.dataset.case === mode ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-900 border-slate-200'));
+        render();
+      }));
+      [inputEl, countEl, prefixEl, suffixEl].forEach((el) => el.addEventListener('input', render));
+      copyBtn.addEventListener('click', async () => { if (await copyText(outputEl.value)) { copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy All Output', 1600); } });
+      downloadBtn.addEventListener('click', () => {
+        if (!outputEl.value) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([outputEl.value], { type: 'text/plain;charset=utf-8' }));
+        a.download = 'verbaconvert-' + countEl.value + '.txt'; a.click();
+      });
+      function load(w, c, s, m) { inputEl.value = w; countEl.value = c; sep = s; mode = m; render(); document.getElementById('converter').scrollIntoView({ behavior: 'smooth' }); }
+      document.getElementById('vc-reset').addEventListener('click', () => load('meow', 100, 'newline', 'original'));
+      document.getElementById('hero-meow-btn').addEventListener('click', () => load('meow', 100, 'newline', 'original'));
+      document.querySelectorAll('.quick-load-btn').forEach((b) => b.addEventListener('click', () => load(b.dataset.quickWord, b.dataset.quickCount, b.dataset.quickSep, b.dataset.quickCase)));
+
+      const TRACK = new Set(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','igshid','si','ref']);
+      const lIn = document.getElementById('links-input'), lRep = document.getElementById('links-repeat'), lDed = document.getElementById('links-dedupe');
+      const lOut = document.getElementById('links-output'), lStat = document.getElementById('links-stats'), lInv = document.getElementById('links-invalid-box'), lPrev = document.getElementById('links-preview-list');
+      let lFmt = 'clean';
+      function renderLinks() {
+        const lines = lIn.value.split(/[\r\n]+/).map((s) => s.trim()).filter(Boolean);
+        const valid = [], inv = [];
+        lines.forEach((line) => {
+          (line.match(/https?:\/\/[^\s<>"'`)\]]+/gi) || [line]).forEach((c) => {
+            try {
+              const u = new URL(c);
+              if (u.protocol !== 'http:' && u.protocol !== 'https:') { inv.push(c); return; }
+              let stripped = 0;
+              Array.from(u.searchParams.keys()).forEach((k) => { if (TRACK.has(k.toLowerCase()) || k.toLowerCase().startsWith('utm_')) { u.searchParams.delete(k); stripped++; } });
+              valid.push({ url: u.toString(), label: u.hostname.replace(/^www\./, '') + (u.pathname !== '/' ? u.pathname : ''), stripped });
+            } catch { inv.push(c); }
+          });
+        });
+        const list = lDed.checked ? valid.filter((v, i, a) => a.findIndex((x) => x.url === v.url) === i) : valid;
+        lInv.classList.toggle('hidden', inv.length === 0);
+        lInv.textContent = inv.length ? inv.length + ' invalid URL skipped (include https://)' : '';
+        const rep = Math.max(1, Math.min(500, parseInt(lRep.value, 10) || 1));
+        const out = [];
+        list.forEach((v) => { for (let i = 0; i < rep; i++) out.push(lFmt === 'html' ? '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer">' + v.label + '</a>' : lFmt === 'markdown' ? '[' + v.label + '](' + v.url + ')' : v.url); });
+        lOut.value = lFmt === 'numbered' ? out.map((x, i) => (i + 1) + '. ' + x).join('\n') : out.join('\n');
+        lStat.textContent = list.length + ' valid links · ' + rep + '× repeat';
+        lPrev.innerHTML = list.map((v) => '<div class="p-2 rounded border border-slate-200 bg-slate-50 text-xs"><a href="' + v.url + '" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline break-all">' + v.url + ' ↗</a></div>').join('');
+      }
+      document.querySelectorAll('.link-fmt-btn').forEach((b) => b.addEventListener('click', () => {
+        lFmt = b.dataset.linkFmt;
+        document.querySelectorAll('.link-fmt-btn').forEach((x) => x.className = 'link-fmt-btn min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ' + (x.dataset.linkFmt === lFmt ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-900 border-slate-200'));
+        renderLinks();
+      }));
+      [lIn, lRep, lDed].forEach((el) => el.addEventListener('input', renderLinks));
+      document.getElementById('links-clear').addEventListener('click', () => { lIn.value = ''; renderLinks(); });
+      document.getElementById('links-copy').addEventListener('click', async () => { if (await copyText(lOut.value)) { document.getElementById('links-copy').textContent = 'Copied!'; setTimeout(() => document.getElementById('links-copy').textContent = 'Copy Cleaned Links', 1600); } });
+
+      document.querySelectorAll('.policy-tab-btn').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.policy-tab-btn').forEach((x) => x.className = 'policy-tab-btn min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ' + (x === b ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'));
+        document.querySelectorAll('.policy-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'policy-' + b.dataset.policyTab));
+      }));
+      document.getElementById('contact-form').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('contact-status').classList.remove('hidden'); e.target.reset(); });
+
+      render();
+      renderLinks();
+    })();
+  </script>
+</body>
+</html>
+```
